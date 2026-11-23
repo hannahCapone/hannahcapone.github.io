@@ -382,6 +382,23 @@ h2 em {
 .links { display: flex; flex-wrap: wrap; gap: 1.25rem; margin: .6rem 0 0; }
 .links a { color: var(--red); text-decoration: none; }
 .links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+/* The rest of the projects fold away behind a crayon "show more" */
+.more-projects summary {
+	display: inline-block;
+	margin-top: 3rem;
+	padding: .2rem .4rem;
+	font: 2.4rem/1.4 var(--crayon);
+	color: var(--red);
+	filter: url(#crayon);
+	list-style: none;
+	cursor: pointer;
+	transform: rotate(-3deg);
+}
+.more-projects summary::-webkit-details-marker { display: none; }
+.more-projects summary:hover { transform: rotate(-3deg) scale(1.05); }
+.more-projects .when-open, .more-projects[open] .when-closed { display: none; }
+.more-projects[open] .when-open { display: inline; }
+.more-projects .projects { margin-top: 3.5rem; }
 .more { margin: 3.5rem 0 0; color: var(--ink-soft); }
 .more a { color: var(--red); }
 
