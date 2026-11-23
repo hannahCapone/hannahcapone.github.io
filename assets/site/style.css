@@ -18,6 +18,10 @@
 	--ink: #1c1a17;
 	--ink-soft: #6b655b;
 	--rule: rgba(28, 26, 23, .14);
+	/* Masking tape, and the soft shadow of a print lying on paper */
+	--tape: rgba(236, 224, 182, .82);
+	--tape-edge: polygon(0 0, 100% 0, 96% 25%, 100% 50%, 96% 75%, 100% 100%, 0 100%, 4% 75%, 0 50%, 4% 25%);
+	--lift: 0 1px 2px rgba(28, 26, 23, .12), 0 10px 20px -12px rgba(28, 26, 23, .4);
 	--desk: #e6dfd1;
 	--grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .24 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
@@ -43,12 +47,25 @@ body {
 	margin: 0;
 	background: var(--paper);
 	color: var(--ink);
-	font: 14px/1.75 var(--mono);
+	font: 16.5px/1.75 var(--mono);
 	-webkit-font-smoothing: antialiased;
 }
 a { color: inherit; }
 img { max-width: 100%; display: block; }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* Keyboard focus only; mouse clicks don't show it */
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+/* Hidden until tabbed to */
+.skip {
+	position: absolute;
+	top: .5rem; left: .5rem;
+	z-index: 20;
+	padding: .4rem .8rem;
+	background: var(--ink);
+	color: var(--paper);
+	transform: translateY(-200%);
+}
+.skip:focus { transform: none; }
 ::selection { background: var(--polyai); color: var(--ink); }
 
 /* Nav */
@@ -121,6 +138,8 @@ main .section {
 	background-blend-mode: normal, multiply;
 }
 #projects .project-info > p:not(.meta):not(.links):not(.tech) { color: var(--ink); }
+/* The paper scans are darker than the plain sheets, so the soft gray is deepened there to stay readable (WCAG AA) */
+#projects, #about { --ink-soft: #45403a; }
 #about { background: url(../../images/paper/paper-002.jpg) 0 0 / 700px auto; }
 #contact { --sheet: #ddd6f6; }
 .label {
@@ -129,7 +148,7 @@ main .section {
 	font: 2.6rem/1 var(--pen);
 	color: var(--pen-ink);
 }
-.meta { margin: 0; font: 1.35rem/1.2 var(--pen); color: var(--pen-ink); }
+.meta { margin: 0; font: 1.6rem/1.2 var(--pen); color: var(--pen-ink); }
 .margin-note {
 	display: block;
 	margin-top: 1.5rem;
@@ -255,7 +274,7 @@ h2 em {
 }
 
 /* Work: a resume-style timeline, dates in pen on the left */
-.lede { margin: 0 0 3.5rem; font-size: 1rem; }
+.lede { margin: 0 0 3.5rem; font-size: 1.1rem; }
 .jobs { border-top: 1px solid var(--rule); }
 .job {
 	display: grid;
@@ -273,7 +292,7 @@ h2 em {
 	text-transform: uppercase;
 	margin: 0;
 }
-.where { margin: .35rem 0 1rem; font-size: .8rem; color: var(--ink-soft); }
+.where { margin: .35rem 0 1rem; font-size: .9rem; color: var(--ink-soft); }
 .job ul { margin: 0; padding: 0; list-style: none; }
 .job li {
 	position: relative;
@@ -295,7 +314,18 @@ h2 em {
 	gap: 2rem;
 	margin-top: 3rem;
 }
-.skills h4 { margin: 0 0 .5rem; font: 1.6rem/1 var(--pen); color: var(--pen-ink); }
+/* Each heading written on a strip of masking tape */
+.skills h3 {
+	display: inline-block;
+	margin: 0 0 .75rem;
+	padding: .3rem .9rem .2rem;
+	font: 2rem/1 var(--pen);
+	color: var(--pen-ink);
+	background: var(--tape);
+	clip-path: var(--tape-edge);
+	transform: rotate(-2deg);
+}
+.skills div:nth-child(2) h3 { transform: rotate(1.5deg); }
 .skills p { margin: 0; color: var(--ink-soft); }
 
 /* Projects */
@@ -304,7 +334,33 @@ h2 em {
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 3.5rem 2.5rem;
 }
-.window { position: relative; display: block; text-decoration: none; }
+/* Screenshots as prints taped onto the sheet, each at its own slight angle */
+.window {
+	position: relative;
+	display: block;
+	padding: .55rem;
+	background: var(--print);
+	box-shadow: var(--lift);
+	text-decoration: none;
+	transform: rotate(var(--tilt, -1deg));
+	transition: transform .3s;
+}
+.project:nth-child(even) .window { --tilt: 1.2deg; }
+.project:nth-child(3n) .window { --tilt: -.5deg; }
+.window:hover { transform: rotate(0) translateY(-4px); }
+/* Odd prints get one strip across the top, even ones a strip on two corners */
+.window::before, .window::after {
+	content: "";
+	position: absolute;
+	z-index: 1;
+	width: 96px;
+	height: 26px;
+	background: var(--tape);
+	clip-path: var(--tape-edge);
+}
+.window::before { top: -12px; left: calc(50% - 48px); transform: rotate(-3deg); }
+.project:nth-child(even) .window::before { top: 2px; left: auto; right: -26px; width: 80px; transform: rotate(38deg); }
+.project:nth-child(even) .window::after { bottom: 2px; left: -26px; width: 80px; transform: rotate(38deg); }
 .window img {
 	aspect-ratio: 16 / 10;
 	width: 100%;
@@ -312,7 +368,7 @@ h2 em {
 	object-position: top;
 }
 .project-info { padding-top: 1.1rem; }
-.project-info > .meta:first-child { font: .8rem/1.5 var(--mono); color: var(--ink-soft); }
+.project-info > .meta:first-child { font: .9rem/1.5 var(--mono); color: var(--ink-soft); }
 .project h3 {
 	font-weight: 800;
 	font-size: 2rem;
@@ -322,7 +378,7 @@ h2 em {
 	margin: .2rem 0 .5rem;
 }
 .project-info > p:not(.meta):not(.links):not(.tech) { margin: 0 0 .6rem; color: var(--ink-soft); }
-.tech { margin: 0; font-size: .8rem; color: var(--ink-soft); }
+.tech { margin: 0; font-size: .9rem; color: var(--ink-soft); }
 .links { display: flex; flex-wrap: wrap; gap: 1.25rem; margin: .6rem 0 0; }
 .links a { color: var(--red); text-decoration: none; }
 .links a:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -336,9 +392,21 @@ h2 em {
 	gap: clamp(2rem, 5vw, 4rem);
 	align-items: start;
 }
-.about figure { margin: 0; }
-.about img { aspect-ratio: 4 / 5; width: 100%; object-fit: cover; }
-.about figcaption { margin-top: .75rem; }
+.about figure { position: relative; margin: 0; transform: rotate(-1.5deg); }
+.about img { aspect-ratio: 4 / 5; width: 100%; object-fit: cover; box-shadow: var(--lift); }
+.about figure::before {
+	content: "";
+	position: absolute;
+	z-index: 1;
+	top: -14px;
+	left: calc(50% - 55px);
+	width: 110px;
+	height: 28px;
+	background: var(--tape);
+	clip-path: var(--tape-edge);
+	transform: rotate(2deg);
+}
+.about figcaption { margin-top: 1rem; }
 .about p { max-width: 60ch; }
 
 /* Film photos in one strip across the bottom of the About sheet, edge to edge and tilted down to the right */
@@ -353,12 +421,47 @@ h2 em {
 }
 .film figure { margin: 0; }
 .film img { aspect-ratio: 3 / 2; width: 100%; object-fit: cover; }
-.film figcaption { padding: .5rem 0 0 1rem; font: .8rem/1.5 var(--mono); color: var(--ink-soft); }
+.film figcaption { padding: .5rem 0 0 1rem; font: .9rem/1.5 var(--mono); color: var(--ink-soft); }
 .film figure:first-of-type figcaption { padding-left: calc(var(--gutter) + 1.5rem); }
 
 /* Contact */
-.contact-lede { max-width: 56ch; margin: -1.5rem 0 2.5rem; font-size: 1rem; }
-.contact { list-style: none; margin: 0; padding: 0; }
+.contact-lede { max-width: 56ch; margin: -1.5rem 0 2.5rem; font-size: 1.1rem; }
+/* The links sit on a postcard, with a film photo for the stamp and a New York postmark */
+.postcard {
+	position: relative;
+	max-width: 960px;
+	padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1.25rem, 3vw, 2.5rem) clamp(.75rem, 2vw, 1.5rem);
+	background: var(--grain), var(--print);
+	box-shadow: var(--lift);
+	transform: rotate(-.6deg);
+}
+/* Perforated edge: holes punched by the background, the photo covers the middle */
+.stamp {
+	position: absolute;
+	top: 1.25rem;
+	right: 1.25rem;
+	width: 104px;
+	padding: 7px;
+	background: radial-gradient(circle, transparent 3.5px, #fffaf0 4px) -6px -6px / 12px 12px;
+	filter: drop-shadow(0 1px 1.5px rgba(28, 26, 23, .3));
+	transform: rotate(3deg);
+}
+.stamp img { aspect-ratio: 4 / 5; width: 100%; object-fit: cover; }
+/* Ring just off the stamp's left edge, cancel lines running across it */
+.postmark {
+	position: absolute;
+	z-index: 1;
+	top: 5.4rem;
+	right: 1.4rem;
+	width: 150px;
+	color: var(--pen-ink);
+	opacity: .6;
+	pointer-events: none;
+}
+.postmark circle, .postmark .cancel { fill: none; stroke: currentColor; stroke-width: 2; }
+.postmark text { font: 700 12px var(--mono); letter-spacing: .08em; fill: currentColor; }
+.contact { list-style: none; margin: 0 8.5rem 0 0; padding: 0; }
+.contact li + li { border-top: 1px solid var(--rule); }
 
 .contact a {
 	display: grid;
@@ -369,6 +472,8 @@ h2 em {
 	text-decoration: none;
 	transition: color .2s;
 }
+/* The pen labels read small in this font, so they are bigger here than elsewhere */
+.contact .meta { font-size: 2rem; }
 .contact b {
 	font-weight: 800;
 	font-size: clamp(1.8rem, 4.6vw, 3.4rem);
@@ -382,6 +487,7 @@ h2 em {
 .footer { padding: 3rem var(--gutter); text-align: center; }
 
 @media (max-width: 760px) {
+	body { font-size: 15px; }
 	.section { grid-template-columns: 1fr; gap: 1rem; }
 	.label { margin: 0; }
 	.film { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -391,6 +497,10 @@ h2 em {
 	.projects { grid-template-columns: 1fr; }
 	.contact a { grid-template-columns: 1fr auto; }
 	.contact .meta { grid-column: 1 / -1; }
+	.contact { margin-right: 0; }
+	.postcard { padding-top: 7rem; }
+	.stamp { width: 68px; padding: 6px; }
+	.postmark { top: 4rem; right: .5rem; width: 120px; }
 	.about { grid-template-columns: 1fr; }
 	.about figure { max-width: 340px; }
 	.nav { position: absolute; font-size: .78rem; }
@@ -399,6 +509,6 @@ h2 em {
 
 @media (prefers-reduced-motion: reduce) {
 	html { scroll-behavior: auto; }
-	.contact a { transition: none; }
+	.contact a, .window { transition: none; }
 	.crayon-line path, .crayon-circle path, .crayon-bang path, .crayon-arrow path { stroke-dashoffset: 0; transition: none; }
 }
