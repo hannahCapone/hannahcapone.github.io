@@ -503,6 +503,84 @@ h2 em {
 
 .footer { padding: 3rem var(--gutter); text-align: center; }
 
+/* Crayon link from the film strip to the film page */
+.more-film {
+	grid-column: 1 / -1;
+	justify-self: end;
+	margin: 2.5rem 1rem 0 0;
+	font: 2rem/1.4 var(--crayon);
+	color: var(--red);
+	filter: url(#crayon);
+	text-decoration: none;
+	transform: rotate(-3deg);
+}
+.more-film:hover { transform: rotate(-3deg) scale(1.05); }
+
+/* The film page is also linked from "taking film photos" in About */
+.about a { color: var(--red); text-underline-offset: 3px; }
+.about a:hover { text-decoration-thickness: 2px; }
+
+/* Film page: an even grid of prints on solid lavender */
+.film-page, .film-page main, #film { background: var(--lavender); }
+.film-page main { padding-top: clamp(3.5rem, 7vw, 5rem); }
+.film-page .section { grid-template-columns: 1fr; gap: 1.5rem; max-width: 1500px; }
+.back { font: inherit; color: inherit; text-decoration: none; }
+.back:hover { color: var(--red); }
+.wall {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+	gap: 2rem;
+}
+.wall figure { position: relative; margin: 0; }
+.print {
+	display: block;
+	width: 100%;
+	padding: .4rem;
+	border: 0;
+	background: var(--print);
+	cursor: zoom-in;
+}
+.print img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; transition: filter .2s; }
+.print:hover img { filter: brightness(1.06); }
+/* The date fades in along the bottom of the print on hover; on touch screens it sits underneath */
+.wall figcaption {
+	position: absolute;
+	left: .4rem;
+	right: .4rem;
+	bottom: .4rem;
+	padding: 1.2rem .6rem .3rem;
+	background: linear-gradient(transparent, rgba(28, 26, 23, .6));
+	color: var(--print);
+	opacity: 0;
+	transition: opacity .2s;
+	pointer-events: none;
+}
+.wall figure:hover figcaption, .wall figure:focus-within figcaption { opacity: 1; }
+@media (hover: none) {
+	.wall figcaption { position: static; padding: .3rem 0 0; background: none; color: var(--pen-ink); opacity: 1; }
+}
+
+.lightbox {
+	max-width: min(92vw, 1200px);
+	padding: .8rem .8rem .4rem;
+	border: 0;
+	background: var(--print);
+	box-shadow: var(--lift);
+}
+.lightbox::backdrop { background: rgba(28, 26, 23, .8); }
+.lightbox img { max-width: 100%; max-height: calc(82vh / var(--zoom)); width: auto; margin: 0 auto; }
+.lightbox p { margin: .5rem 0 0; }
+.lightbox .close {
+	position: absolute;
+	top: -.2rem;
+	right: .4rem;
+	border: 0;
+	background: none;
+	font: 2.4rem/1 var(--pen);
+	color: var(--red);
+	cursor: pointer;
+}
+
 @media (max-width: 760px) {
 	body { font-size: 15px; }
 	.section { grid-template-columns: 1fr; gap: 1rem; }
@@ -522,10 +600,12 @@ h2 em {
 	.about figure { max-width: 340px; }
 	.nav { position: absolute; font-size: .78rem; }
 	.nav ul { gap: 1rem; }
+	.wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+	.more-film { margin-right: 0; font-size: 1.6rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
 	html { scroll-behavior: auto; }
-	.contact a, .window { transition: none; }
+	.contact a, .window, .print img, .wall figcaption { transition: none; }
 	.crayon-line path, .crayon-circle path, .crayon-bang path, .crayon-arrow path { stroke-dashoffset: 0; transition: none; }
 }
