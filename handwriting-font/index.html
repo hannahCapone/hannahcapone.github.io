@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Handwriting font</title>
+    <script type="module" crossorigin src="./assets/index-CM3iKYkM.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BOb5NVjw.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Handwriting font</h1>
+        <p>
+          Turns a filled-in handwriting template into an OpenType font. Everything runs in this browser tab; images
+          are not uploaded anywhere.
+        </p>
+      </header>
+
+      <section>
+        <h2>1. Template</h2>
+        <p>
+          Print both pages at 100% scale. Use a black or dark marker (not blue), keep each character inside its box
+          and sit it on the solid baseline.
+        </p>
+        <p class="links">
+          <a href="./template/handwriting-template-letter.pdf" download>US Letter (PDF)</a>
+          <a href="./template/handwriting-template-a4.pdf" download>A4 (PDF)</a>
+        </p>
+      </section>
+
+      <section>
+        <h2>2. Sheets</h2>
+        <p>Photograph or scan each page, flat and with all four corner squares visible. Pages are recognised automatically.</p>
+        <label class="file">
+          <span>Add photos or scans</span>
+          <input id="files" type="file" accept="image/*" multiple />
+        </label>
+        <ul id="sheets" class="sheets"></ul>
+      </section>
+
+      <section id="glyph-section" hidden>
+        <h2>3. Glyphs</h2>
+        <p>Uncheck a glyph to leave it out of the font. Redo takes a new photo of the same sheet and replaces only that glyph.</p>
+        <div id="glyphs" class="glyphs"></div>
+        <input id="redo-file" type="file" accept="image/*" hidden />
+      </section>
+
+      <section id="font-section" hidden>
+        <h2>4. Font</h2>
+        <div class="row">
+          <label>Font name <input id="family" type="text" value="Handwritten" maxlength="40" /></label>
+          <label><input id="calt" type="checkbox" checked /> Contextual alternates (calt)</label>
+        </div>
+        <p id="font-status" class="status"></p>
+        <p class="links">
+          <button id="dl-otf" type="button" disabled>Download .otf</button>
+          <button id="dl-woff" type="button" disabled>Download .woff</button>
+        </p>
+        <h3>Try it</h3>
+        <div class="row">
+          <label>Size <input id="size" type="range" min="16" max="120" value="48" /></label>
+        </div>
+        <textarea id="sample" rows="4" spellcheck="false">The quick brown fox jumps over the lazy dog</textarea>
+        <div id="preview" class="preview"></div>
+      </section>
+    </main>
+  </body>
+</html>
