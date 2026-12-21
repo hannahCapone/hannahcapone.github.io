@@ -12,6 +12,7 @@ Plain HTML, CSS and JavaScript with no build step. GitHub Pages serves the `main
 - `assets/site/ascii.js` and `name-art.js`: the ASCII name in the header
 - `assets/site/fx.js`: hand-drawn marks that draw in as you scroll
 - `images/`, `videos/`: project thumbnails and photos
+- `cross-stitch/`, `handwriting-font/`: built copies of two side projects (each repo's `npm run build` output). To update one, rebuild it and replace the folder
 
 ## Run it locally
 
