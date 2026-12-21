@@ -5,43 +5,47 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Handwriting font</title>
     <meta name="description" content="Turn your handwriting into a font you can install: print a template, fill it in, take a photo." />
-    <meta name="theme-color" content="#cdc3f1" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Crect x='10' y='10' width='12' height='12' fill='%23fff'/%3E%3C/svg%3E" />
-    <script type="module" crossorigin src="./assets/index-5KfFIPl7.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CQnObGHU.css">
+    <script type="module" crossorigin src="./assets/index-BiX2zz28.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C5YB_Xu3.css">
   </head>
   <body>
+    <header>
+      <h1 class="sr-only">Handwriting font</h1>
+      <canvas id="scan" aria-hidden="true"></canvas>
+      <div class="intro">
+        <p>Print two pages, fill them in by hand, and get back a font you can install. Your photos never leave your browser.</p>
+        <a href="https://hannahcapone.github.io/">Made by Hannah Capone</a>
+      </div>
+    </header>
     <main>
-      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-      <header>
-        <p class="top"><a href="https://hannahcapone.github.io/">Hannah Capone</a></p>
-        <div class="write-line"><h1>Handwriting font</h1></div>
-        <p class="lede">
-          Turn your own handwriting into a font you can install. Print the template, fill it in, take a photo. Your
-          photos never leave your browser.
-        </p>
-      </header>
-
-      <section>
-        <h2><span>1</span> Fill in the template</h2>
-        <p>
-          Print both pages in color at 100% scale. Write with a black marker, not blue. Keep each character inside its
-          box and sit it on the solid line.
-        </p>
-        <p class="links">
-          <a class="button main" href="./template/handwriting-template-letter.pdf" download>Download US Letter (PDF)</a>
-          <a class="button" href="./template/handwriting-template-a4.pdf" download>Download A4 (PDF)</a>
-        </p>
+      <section class="step">
+        <div class="copy">
+          <h2><span>1</span> Fill in the template</h2>
+          <p>
+            Print both pages in color at 100% scale. Write with a black marker, not blue. Keep each character inside its
+            box and sit it on the solid line.
+          </p>
+          <p class="links">
+            <a class="button main" href="./template/handwriting-template-letter.pdf" download>Download US Letter (PDF)</a>
+            <a class="button" href="./template/handwriting-template-a4.pdf" download>Download A4 (PDF)</a>
+          </p>
+        </div>
+        <div class="sheet"><img src="./assets/template-Cx8evDuI.png" alt="The blank template: rows of empty boxes labelled A to Z" width="900" height="1165" /></div>
       </section>
 
-      <section>
-        <h2><span>2</span> Add your photos</h2>
-        <p>Take one photo of each page, lying flat, with all four black corner squares showing. Add them in any order.</p>
-        <label class="file">
-          <span>Choose photos</span>
-          <input id="files" type="file" accept="image/*" multiple />
-        </label>
-        <ul id="sheets" class="sheets"></ul>
+      <section class="step black">
+        <div class="copy">
+          <h2><span>2</span> Add your photos</h2>
+          <p>Take one photo of each page, lying flat, with all four black corner squares showing. Add them in any order.</p>
+          <label class="file">
+            <input id="files" type="file" accept="image/*" multiple />
+            <span>Choose photos</span>
+          </label>
+          <ul id="sheets" class="sheets"></ul>
+        </div>
+        <div class="sheet"><img src="./assets/filled-BX0SVzPY.png" alt="Example photo of a filled-in page, all four corner squares in view" width="900" height="1200" /></div>
       </section>
 
       <section id="glyph-section" hidden>
