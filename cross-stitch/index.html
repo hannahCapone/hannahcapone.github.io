@@ -4,14 +4,20 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Cross-stitch pattern maker</title>
-    <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="./assets/index-C6fYrafZ.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-D5uRKgJ5.css">
+    <meta name="description" content="Turn a photo into a cross-stitch pattern with real DMC thread colors and a printable PDF chart." />
+    <meta name="theme-color" content="#cdc3f1" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23cdc3f1'/%3E%3Cpath d='M7 25 25 7M7 7l18 18' stroke='%23d0311f' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-Prq_zZF4.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BZosCIxK.css">
   </head>
   <body>
     <header class="site-header">
-      <h1>Cross-stitch pattern maker</h1>
-      <p>Turn a photo into a DMC thread chart. Everything runs in your browser; the photo is never uploaded.</p>
+      <div class="header-inner">
+        <a class="home" href="https://hannahcapone.github.io/">Hannah Capone</a>
+        <h1 class="sr-only">Cross-stitch pattern maker</h1>
+        <div class="title"><canvas id="title" aria-hidden="true"></canvas></div>
+        <p>Turn a photo into a pattern you can sew, matched to real DMC threads. Your photo never leaves your browser.</p>
+      </div>
     </header>
 
     <main class="layout">
@@ -20,8 +26,9 @@
           <legend>Photo</legend>
           <label class="file">
             <input id="file" type="file" accept="image/*" />
+            <span>Choose a photo</span>
           </label>
-          <p class="hint">Or drop an image anywhere on the page.</p>
+          <p class="hint" id="photo-note">Or drop one anywhere on the page.</p>
           <div id="crop-host" class="crop-host" hidden></div>
           <div class="row" id="crop-row" hidden>
             <label for="aspect">Crop</label>
@@ -80,7 +87,7 @@
             <input id="confetti" type="range" min="0" max="8" value="3" />
             <output for="confetti" id="confetti-out"></output>
           </div>
-          <p class="hint">Recolors isolated patches smaller than this many stitches to the surrounding thread.</p>
+          <p class="hint">Lone stitches are fiddly to sew. Patches smaller than this take the color around them.</p>
           <div class="row">
             <label for="strands">Strands</label>
             <select id="strands">
@@ -107,7 +114,7 @@
           </div>
         </div>
         <div id="chart-host" class="chart-host">
-          <p class="empty" id="empty">Choose a photo to start.</p>
+          <p class="empty" id="empty">Choose a photo to see its pattern.</p>
         </div>
         <p class="status" id="status" aria-live="polite"></p>
 
